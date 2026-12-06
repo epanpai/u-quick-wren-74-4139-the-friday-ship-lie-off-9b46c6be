@@ -67,6 +67,8 @@ def validate(entry):
         raise ValueError("entry must be one sentence ending with a period")
     if "  " in entry:
         raise ValueError("entry must not contain double spaces")
+    if any(ord(ch) < 32 for ch in entry):
+        raise ValueError("entry must not contain control characters")
     entry.encode("utf-8")  # must be valid UTF-8
     return entry
 
