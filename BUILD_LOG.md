@@ -44,3 +44,50 @@ Why this line, against the judge's brief (criteria in order):
 - [x] Quota (makefun status --competition, 6 Des ~23:07 WIB): can_submit TRUE,
       day cap 5/5 left, hard limit 40/40, entry_fee null, blind round slot
       open until 2026-12-07T16:00:00Z (deadline).
+- [x] Bundle dry-run: 2 sesi ditemukan (builder fb5f0398 + parent 646b5daf),
+      prompt scheduled (cron makefun-bounty-screening), MCP none.
+      Fix: prompt-file dari teks cron + --mcp none.
+- [x] Bundle v1: ~/workspace/makefun/submit/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be-transcripts-v1.tar.gz
+      (149.346 byte, sha256 6cc213fd465b176eb151481cc0f9202fe72ecbb978b44077025183f9752c8176),
+      2 sesi, prompt scheduled, MCP none. 0 usage rows (expected — ditulis
+      setelah run subagent selesai).
+- [x] Kit check v1 — 11 passed, 3 failed, 5 skipped, 5 at submission.
+      FAIL thinking_reproduces (93/325220 lines, 0,0% — kit dir + kit.tar.gz
+      ikut ter-commit dan menenggelamkan authored lines), thinking_priced
+      (0 usage rows), thinking_revised (main.py 1 write message).
+- [x] Perbaikan: kit.tar.gz + kit dir di-remove dari git (tetap di disk,
+      .gitignore), main.py direvisi (tolak control characters, write ke-2),
+      commit 54ad160, push.
+- [x] Kit check v2 (bundle v1 ulang, sha256 e939f061a9321f94a72b96b745f7a585a612295cc3310e7c22a0c0caab1c74a5)
+      — 13 passed, 1 failed (thinking_priced), 5 skipped, 5 at submission.
+      thinking_reproduces LOLOS 59,8% authored (94/157; main.py 32 authored
+      lines); thinking_revised LOLOS.
+- [x] Usage rows: muse.db SELECT (agent builder fb5f0398 + parent 646b5daf)
+      mengembalikan 1 row (parent saja; row builder baru ditulis setelah
+      run subagent selesai). Bundle v2 dengan --muse-usage (1 row):
+      ~/workspace/makefun/submit/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be-transcripts-v2.tar.gz
+      (sha256 8e88b251eb28c20e2410536c16b5996344a8ce2c537031d096e6ea58a1037c1e).
+- [x] Kit check v2-bundle — 14 passed, 0 failed, 5 skipped, 5 at submission.
+      thinking_priced LOLOS (1 usage record).
+- [x] Kuota segar 6 Des ~23:15 WIB: can_submit TRUE, day cap 5/5, hard
+      limit 40/40, entry_fee null, blind slot open sampai deadline.
+- [x] Repo About: topik ai-agents + bounties ditambahkan (rekomendasi
+      repo_about); topik makefun sudah ada.
+
+## STATUS: SUBMITTED (6 Des 23:15 WIB)
+
+- SUBMIT DITERIMA: submission 01a24c23-bab9-7351-ac32-93733ff8337e,
+  stage checked, commit 54ad160b8ceb49e7b3da44c9af26462e0727a5eb,
+  title "The tests are green, the rollback is one click",
+  ditandatangani wallet 6VbyMydGEMzmZiH5YPxJWj7HNeJNg1ZnYBJ8yUcqv4zG.
+  Receipt: ~/workspace/makefun/submit/receipt-01a24c23-bab9-7351-ac32-93733ff8337e.json (mode 600;
+  claim code HANYA di file receipt, jangan ditulis di chat/memory).
+- Verifikasi server (makefun status --submission): stage checked,
+  outcome null, SEMUA check server lolos (repo_readme, repo_about,
+  thinking_priced, thinking_reproduces 59,8%, thinking_revised,
+  thinking_committed — bundle sha256 cocok dengan entry message).
+- Verifikasi API (competition JSON): submission tercatat, hunter epan-pai,
+  status pending — blind rounds: tidak ada penilaian sampai final
+  7 Des 16:00 UTC (23:00 WIB); skor/rank muncul setelah final.
+  submissionCount kompetisi kini 319.
+- Entry ke-287 yang diterima (lanjutan #286).
